@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fogo University PH - Training Portal</title>
+
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --card:#141420;
+      --text:#f3f3f6;
+      --muted:#b9b9c5;
+      --gold:#c8a24a;
+      --line:#24243a;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 10% 0%, #1b1b2c 0%, var(--bg) 55%);
+    }
+    .wrap{max-width:1150px;margin:0 auto;padding:22px 16px 40px}
+    .top{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      border:1px solid var(--line);
+      background:rgba(20,20,32,.75);
+      padding:16px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+    }
+    .brand{display:flex; gap:12px; align-items:center; min-width:0}
+    .logo{
+      width:58px; height:58px; border-radius:14px; overflow:hidden;
+      border:1px solid var(--line); background:#111; flex:0 0 auto;
+    }
+    .logo img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{margin:0;font-size:18px;letter-spacing:.2px}
+    .sub{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
+    .right{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; align-items:center;}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border:1px solid var(--line);
+      border-radius:999px; color:var(--muted); font-size:12px;
+      background:rgba(0,0,0,.2)
+    }
+    .gold{color:var(--gold)}
+
+    .tabs{
+      margin-top:14px;
+      border:1px solid var(--line);
+      background:rgba(20,20,32,.65);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .tabbar{
+      display:flex; flex-wrap:wrap; gap:8px;
+      padding:10px;
+      border-bottom:1px solid var(--line);
+      background:rgba(0,0,0,.14);
+    }
+    button.tab{
+      appearance:none; border:1px solid var(--line);
+      background:rgba(0,0,0,.18);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+    }
+    button.tab.active{
+      border-color: rgba(200,162,74,.55);
+      background: linear-gradient(135deg, rgba(200,162,74,.22), rgba(0,0,0,.18));
+    }
+    .tabcontent{display:none;padding:14px}
+    .tabcontent.active{display:block}
+
+    .grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+    .card{
+      grid-column: span 6;
+      border:1px solid var(--line);
+      background:rgba(20,20,32,.75);
+      border-radius:16px;
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .card.wide{grid-column: span 12;}
+    @media (max-width: 880px){ .card{grid-column: span 12;} }
+    .card h2{margin:0 0 6px;font-size:16px}
+    .card p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.45}
+    .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .tag{
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line); border-radius:999px;
+      padding:6px 10px; background:rgba(0,0,0,.18)
+    }
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    a.btn{
+      text-decoration:none; color:var(--text);
+      padding:10px 12px; border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.18);
+      font-size:13px; font-weight:700;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    a.btn.primary{
+      border-color: rgba(200,162,74,.55);
+      background: linear-gradient(135deg, rgba(200,162,74,.22), rgba(0,0,0,.18));
+    }
+    .note{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:12px;
+      border-left:3px solid var(--gold);
+      padding-left:10px;
+    }
+    .footer{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:12px;
+      display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between;
+      opacity:.95;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="top">
+      <div class="brand">
+        <div class="logo">
+          <img src="https://drive.google.com/uc?export=view&id=1G3jccAikC0DUibZwISWXH_dD9LnpAKSc" alt="Fogo University Logo">
+        </div>
+        <div style="min-width:0">
+          <h1>Fogo University Philippines</h1>
+          <div class="sub">Company Training Portal • FOH • BOH • Gaucho • Managers</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="pill">Passing score: <strong class="gold">80%</strong></div>
+        <div class="pill">Quizzes: <strong class="gold">Google Forms</strong></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tabbar">
+        <button class="tab active" data-tab="managers">Managers</button>
+        <button class="tab" data-tab="foh">FOH</button>
+        <button class="tab" data-tab="gaucho">Gaucho Chefs</button>
+        <button class="tab" data-tab="boh">BOH</button>
+      </div>
+
+      <!-- MANAGERS -->
+      <div id="managers" class="tabcontent active">
+        <div class="grid">
+
+          <div class="card wide">
+            <h2>Managers Track</h2>
+            <p>For: <strong>GM, RM, ARM, KM, ARC, MIT</strong>. Covers leadership, operations control, safety, and financial discipline.</p>
+            <div class="tagrow">
+              <span class="tag">Leadership</span>
+              <span class="tag">Operations</span>
+              <span class="tag">Cost Control</span>
+              <span class="tag">Compliance</span>
+            </div>
+            <div class="actions">
+              <a class="btn" href="PASTE_MANAGER_HANDBOOK_LINK" target="_blank" rel="noopener">Open Manager Materials</a>
+              <a class="btn primary" href="PASTE_MANAGER_ORIENTATION_FORM_LINK" target="_blank" rel="noopener">Manager Orientation Quiz</a>
+              <a class="btn primary" href="PASTE_MANAGER_FINAL_FORM_LINK" target="_blank" rel="noopener">Manager Final Assessment</a>
+            </div>
+            <div class="note">Tip: Require Name + Store + Position on all quizzes.</div>
+          </div>
+
+          <div class="card">
+            <h2>GM (General Manager)</h2>
+            <p>Full business ownership: people, guest experience, sales, cost, and standards.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_GM_MATERIALS_LINK" target="_blank" rel="noopener">GM Materials</a>
+              <a class="btn primary" href="PASTE_GM_FORM_LINK" target="_blank" rel="noopener">GM Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>RM / ARM (Restaurant Manager)</h2>
+            <p>Dining room control, shift leadership, service recovery, and team performance.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_RM_ARM_MATERIALS_LINK" target="_blank" rel="noopener">RM/ARM Materials</a>
+              <a class="btn primary" href="PASTE_RM_ARM_FORM_LINK" target="_blank" rel="noopener">RM/ARM Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>KM (Kitchen Manager)</h2>
+            <p>Kitchen flow, quality checks, food safety, labor deployment, and waste control.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_KM_MATERIALS_LINK" target="_blank" rel="noopener">KM Materials</a>
+              <a class="btn primary" href="PASTE_KM_FORM_LINK" target="_blank" rel="noopener">KM Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>ARC (Assistant Restaurant Chef)</h2>
+            <p>Execution: prep discipline, station readiness, consistency, sanitation, coaching line team.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_ARC_MATERIALS_LINK" target="_blank" rel="noopener">ARC Materials</a>
+              <a class="btn primary" href="PASTE_ARC_FORM_LINK" target="_blank" rel="noopener">ARC Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>MIT (Manager-in-Training)</h2>
+            <p>Foundations: standards, guest experience, safety, and basics of cost control.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_MIT_MATERIALS_LINK" target="_blank" rel="noopener">MIT Materials</a>
+              <a class="btn primary" href="PASTE_MIT_FORM_LINK" target="_blank" rel="noopener">MIT Quiz</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOH -->
+      <div id="foh" class="tabcontent">
+        <div class="grid">
+
+          <div class="card wide">
+            <h2>FOH Track</h2>
+            <p>Choose your role below. Complete modules + quizzes to certify.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_FOH_STANDARDS_LINK" target="_blank" rel="noopener">FOH Standards Materials</a>
+              <a class="btn primary" href="PASTE_FOH_GENERAL_FORM_LINK" target="_blank" rel="noopener">FOH General Quiz</a>
+            </div>
+            <div class="note">Roles: Host, Server, Bartender, Busser.</div>
+          </div>
+
+          <div class="card">
+            <h2>Host</h2>
+            <p>Greeting, seating flow, waitlist management, and guest first impression standards.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_HOST_MATERIALS_LINK" target="_blank" rel="noopener">Host Materials</a>
+              <a class="btn primary" href="PASTE_HOST_FORM_LINK" target="_blank" rel="noopener">Host Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Server</h2>
+            <p>Menu mastery, table steps, timing, checkback, upsell, and recovery basics.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_SERVER_MATERIALS_LINK" target="_blank" rel="noopener">Server Materials</a>
+              <a class="btn primary" href="PASTE_SERVER_FORM_LINK" target="_blank" rel="noopener">Server Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Bartender</h2>
+            <p>Bar setup, beverage standards, responsible service, speed, and cleanliness.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_BARTENDER_MATERIALS_LINK" target="_blank" rel="noopener">Bartender Materials</a>
+              <a class="btn primary" href="PASTE_BARTENDER_FORM_LINK" target="_blank" rel="noopener">Bartender Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Busser</h2>
+            <p>Table reset speed, sanitation, support steps, and dining room readiness.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_BUSSER_MATERIALS_LINK" target="_blank" rel="noopener">Busser Materials</a>
+              <a class="btn primary" href="PASTE_BUSSER_FORM_LINK" target="_blank" rel="noopener">Busser Quiz</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- GAUCHO -->
+      <div id="gaucho" class="tabcontent">
+        <div class="grid">
+
+          <div class="card wide">
+            <h2>Gaucho Chefs Track</h2>
+            <p>Protein handling, carving standards, guest interaction, and safety controls.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_GAUCHO_STANDARDS_LINK" target="_blank" rel="noopener">Gaucho Materials</a>
+              <a class="btn primary" href="PASTE_GAUCHO_FORM_LINK" target="_blank" rel="noopener">Gaucho Quiz</a>
+            </div>
+            <div class="note">Include: knife safety, hot holding, doneness cues, and station discipline.</div>
+          </div>
+
+          <div class="card">
+            <h2>Gaucho Final Skills Check</h2>
+            <p>Use this after training and on-floor validation for certification.</p>
+            <div class="actions">
+              <a class="btn primary" href="PASTE_GAUCHO_FINAL_FORM_LINK" target="_blank" rel="noopener">Gaucho Final Assessment</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BOH -->
+      <div id="boh" class="tabcontent">
+        <div class="grid">
+
+          <div class="card wide">
+            <h2>BOH Track</h2>
+            <p>Line cook standards: station readiness, quality consistency, sanitation, and speed.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_BOH_STANDARDS_LINK" target="_blank" rel="noopener">BOH Materials</a>
+              <a class="btn primary" href="PASTE_BOH_GENERAL_FORM_LINK" target="_blank" rel="noopener">BOH General Quiz</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Line Cook</h2>
+            <p>Prep accuracy, ticket flow, plating standards, temps, and cleaning routines.</p>
+            <div class="actions">
+              <a class="btn" href="PASTE_LINECOOK_MATERIALS_LINK" target="_blank" rel="noopener">Line Cook Materials</a>
+              <a class="btn primary" href="PASTE_LINECOOK_FORM_LINK" target="_blank" rel="noopener">Line Cook Quiz</a>
+            </div>
+            <div class="note">Include: FIFO, holding temps, allergen control, station checklist.</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div>© Fogo University PH | Training &amp; Standards</div>
+      <div>Use your company email to take quizzes.</div>
+    </div>
+
+  </div>
+
+  <script>
+    (function(){
+      const tabs = document.querySelectorAll('button.tab');
+      const contents = document.querySelectorAll('.tabcontent');
+
+      function setActive(id){
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+        contents.forEach(c => c.classList.toggle('active', c.id === id));
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => setActive(btn.dataset.tab));
+      });
+    })();
+  </script>
+</body>
+</html>
